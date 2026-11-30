@@ -18,27 +18,28 @@ Short answers for the below questions suffice. If you want to alter your plan fo
 
 #### What have you done for your project so far?
 
-The game is playable start to finish. It is a pure Python desktop app (Tkinter for the window, pygame only for sound) and the whole thing is drawn as ASCII art: every frame we draw into a 160 x 90 pixel buffer in Python, turn each pixel into a character from ` .:-=+*#%@`, and paint it as colored monospace text.
+The game works start to finish. You run `python main.py`, it plays the intro, you pick a mode and type your name, play 30 words, and get a results screen. Everything on screen is ASCII art. We keep a 160x90 grid of brightness values in a list, turn every cell into a character like `.` `:` `+` `#` `@`, and print it as colored text in a Tkinter window about 30 times a second.
 
-- The ASCII renderer, a 5x7 bitmap font, easing functions, and a 30 fps game loop
-- The cinematic intro: a line of light becomes a rainbow ribbon, bursts into sparks that form an eye, the eye blinks and looks around, we dive through the pupil into a starfield and the title
-- A menu with name entry, and all four modes: Classic, Reverse, Speed, and Head to Head (two players, one keyboard, split screen with a score bar)
-- Reaction time measured with `time.perf_counter()`, screen flash on correct, jitter on wrong, sound effects
-- A results screen (mean reaction time, accuracy, Stroop effect, a bar per trial) and a leaderboard
-- Every trial logged to `results/trials.csv`, and `python -m data.analyze` prints per-player stats and saves two matplotlib charts
+Stuff that's in:
 
-That covers everything in our GOOD and BETTER outcomes from the proposal.
+- the intro (a line of light turns into a rainbow ribbon, explodes into sparks, the sparks form an eye, the eye blinks and looks around, then you fall into the pupil and the title shows up)
+- menu, name entry, and 4 modes: classic, reverse, speed, and head to head (2 players on one keyboard, split screen)
+- reaction time with `time.perf_counter()`, screen flashes when you're right and shakes when you're wrong, sound effects
+- results screen with mean reaction time, accuracy, Stroop effect and a little bar chart of every trial, plus a leaderboard
+- every trial gets saved to `results/trials.csv`, and `python -m data.analyze` prints stats per player and makes 2 charts with matplotlib
+
+So the "good" and "better" lists from our proposal are done.
 
 #### What have you not done for your project yet?
 
-- The BEST outcomes: running 20+ students through it and answering a real question with the data in a FINDINGS.md, the emotional Stroop variant, and a shareable results card image
-- The README still describes the old browser version and needs to be rewritten, and we have not recorded the video yet
-- Small teammate items marked `# TODO(Issaka)` in `core/` and `# TODO(Oliver)` in `data/` (for example, not repeating the same word twice in a row, and showing only each player's best run on the leaderboard)
-- We have only tested on macOS so far; it should run on Windows but we have not tried it
+- the "best" stuff: actually running a bunch of people through it and writing up what the data says, the emotional Stroop version, and a results card you can share
+- the README still talks about the old browser version, needs a rewrite. haven't recorded the video either
+- some small TODOs for Issaka in `core/` and Oliver in `data/` (like not showing the same word twice in a row, and only counting each person's best run on the leaderboard)
+- only tested on Mac so far
 
 #### What problems, if any, have you encountered?
 
-- We started as a Flask web app and switched to a Tkinter desktop app partway through, so the web version was thrown out and rebuilt.
-- Tkinter turned out to be slow at redrawing large areas and at drawing many separate pieces of colored text, so the first version ran at 10 to 20 fps. We measured what was slow and fixed it: a slightly smaller default window, titles striped in color along rows instead of per letter, a starfield that only updates 8 times a second, and repainting only the rows that changed. It now holds about 30 fps.
-- Regular pygame will not build on Python 3.14, so we use `pygame-ce`, which is the same `import pygame`.
-- macOS audio hung once during testing, which would have frozen the game before the window opened, so sound now loads on a background thread and the game just stays silent if audio is unavailable.
+- we originally started making it as a Flask website and switched to a desktop app halfway, so a lot of the first version got thrown out
+- Tkinter is really slow at redrawing big chunks of the window and at drawing lots of separate colored strings. first version was like 10-20 fps. we had to figure out what exactly was slow and work around it (smaller default window, color stripes across the title instead of each letter being its own color, the stars only update 8 times a second, only redraw rows that changed). it's around 30 fps now
+- normal pygame doesn't install on python 3.14 so we're using pygame-ce, which is the same import
+- the mac audio froze once while testing and that would've hung the game before the window even opened, so sound loads on a separate thread now and it just stays quiet if audio is broken
