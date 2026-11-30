@@ -2,7 +2,7 @@
 
 #### Your name
 
-Theodore King IV
+Theodore King IV, Oliver Sims, Issaka Coulibaly
 
 #### Your section leader's name
 
