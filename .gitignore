@@ -15,4 +15,3 @@ venv/
 # personal videos and music, not part of the game
 *.mp4
 *.mov
-/music/
