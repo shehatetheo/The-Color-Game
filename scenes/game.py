@@ -13,7 +13,7 @@ from core.trial import make_trials
 from core.session import record_answer
 from data.logger import log_trial
 from render.draw import draw_label_centered, draw_text_centered
-from scenes import hud
+from scenes import backdrop, hud
 import sound
 
 CX = settings.GRID_W / 2
@@ -69,6 +69,7 @@ def draw(scene, app, buffer, now):
     if scene["phase_start"] is None:
         scene["phase_start"] = now
     elapsed = now - scene["phase_start"]
+    backdrop.draw_valley(buffer, app["sky"], now, 0.45)
 
     if scene["phase"] == "countdown":
         if hud.draw_countdown(buffer, scene, elapsed, CX):
@@ -95,12 +96,13 @@ def draw(scene, app, buffer, now):
             scene["shown_at"] = None
             scene["phase"] = "word"
             if scene["index"] >= len(scene["trials"]):
+                scene["phase"] = "done"          # the screen fades out from here
                 app["last_run"] = {"mode": scene["mode"], "player": app["player"],
                                    "results": scene["results"]}
                 return "results"
 
     hud.draw_progress(buffer, len(scene["results"]), len(scene["trials"]))
-    hud.draw_key_boxes(buffer, CX, 68, settings.KEYS)
-    draw_label_centered(buffer, CX, 83, HINTS[scene["mode"]])
-    draw_label_centered(buffer, CX, 86, "ESC  back to the menu", "accent")
+    hud.draw_key_letters(buffer, CX, 66, settings.KEYS)
+    draw_label_centered(buffer, CX, 84, HINTS[scene["mode"]], "cream")
+    draw_label_centered(buffer, CX, 87, "ESC  back to the menu", "gold")
     return None

@@ -6,20 +6,31 @@ import os
 GRID_W = 160                 # the pixel grid is this many cells wide
 GRID_H = 90                  # and this many tall
 FPS = 30
+STAR_FPS = 8                 # the stars only twinkle this many times a second
+FADE_SECONDS = 0.25          # how long a screen takes to fade out and the next to fade in
 RAMP = " .:-=+*#%@"          # dark to bright: a pixel's brightness picks one of these
-BACKGROUND = "#0A0C16"
+BACKGROUND = "#140F2E"           # the top of the night sky
 WINDOW_SIZE = "1024x576"
 
 # a pixel can have a color. these are the real colors behind the names
 COLOR_HEX = {
-    "white":  "#EEF0FF",
-    "gray":   "#8A91B8",
-    "accent": "#8C3DFF",
-    "red":    "#FF2A2A",
-    "green":  "#1FFF6B",
-    "blue":   "#2D7BFF",
-    "yellow": "#FFE600",
-    "purple": "#B22BFF",
+    "white":    "#FFF6E5",
+    "cream":    "#FFE9B0",
+    "gold":     "#FFC94D",
+    "gray":     "#8A84B8",
+    "indigo":   "#3A2C7D",
+    "stone":    "#5B4B9E",
+    "lavender": "#9B8BD6",
+    "lilac":    "#D4C8FF",
+    "leaf":     "#3F9C5A",
+    "mint":     "#8DE8A8",
+    "salmon":   "#FF8C7A",
+    "accent":   "#FFC94D",      # buttons and highlights are gold, like a wooden sign
+    "red":      "#FF3B3B",
+    "green":    "#2BFF7A",
+    "blue":     "#3D8BFF",
+    "yellow":   "#FFE94D",
+    "purple":   "#C455FF",
 }
 
 # ---- the game
@@ -44,3 +55,9 @@ TRIALS_CSV = os.path.join(RESULTS_DIR, "trials.csv")
 CSV_COLUMNS = ["timestamp", "player", "mode", "trial_num", "word", "ink_color",
                "congruent", "response", "correct", "reaction_ms"]
 SOUNDS_DIR = "sounds"
+
+# ---- the eye in the intro (scenes/intro.py and scenes/trails.py)
+EYE_HALF_WIDTH = 58
+LID_HEIGHT = 24              # how far the top lid lifts when the eye is fully open
+IRIS = 19                    # radius
+PUPIL = 7

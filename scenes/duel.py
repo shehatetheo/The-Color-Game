@@ -12,7 +12,7 @@ from core.session import record_answer
 from data.logger import log_trial
 from render.buffer import set_pixel
 from render.draw import draw_big_text, draw_text_centered, draw_label_centered, text_width
-from scenes import hud
+from scenes import backdrop, hud
 import sound
 
 CX = settings.GRID_W / 2
@@ -35,8 +35,8 @@ def start(app):
         "shown_at": None,
         "stamp_after_paint": False,
         "last_tick": None,
-        "left": make_side(app["player"], settings.LEFT_KEYS, 39, "white"),
-        "right": make_side("PLAYER 2", settings.RIGHT_KEYS, 121, "accent"),
+        "left": make_side(app["player"], settings.LEFT_KEYS, 39, "cream"),
+        "right": make_side("PLAYER 2", settings.RIGHT_KEYS, 121, "gold"),
     }
 
 
@@ -76,6 +76,7 @@ def draw(scene, app, buffer, now):
         scene["phase_start"] = now
     elapsed = now - scene["phase_start"]
     sides = [scene["left"], scene["right"]]
+    backdrop.draw_valley(buffer, app["sky"], now, 0.45)
 
     if scene["phase"] == "over":
         draw_winner(buffer, scene)
@@ -115,10 +116,10 @@ def draw(scene, app, buffer, now):
 
     for side in sides:
         draw_label_centered(buffer, side["x"], 8, side["name"], side["color"])
-        hud.draw_key_boxes(buffer, side["x"], 66, side["keys"])
+        hud.draw_key_letters(buffer, side["x"], 66, side["keys"], 1.5)
     draw_score_bar(buffer, scene)
     hud.draw_progress(buffer, scene["index"], len(scene["trials"]))
-    draw_label_centered(buffer, CX, 86, "press the key for the INK color        ESC  menu")
+    draw_label_centered(buffer, CX, 87, "press the key for the INK color        ESC  menu", "cream")
     return None
 
 
@@ -140,8 +141,8 @@ def draw_score_bar(buffer, scene):
     # the scores themselves, on each side of the top of the bar
     left_points = str(scoring.score(scene["left"]["results"]))
     right_points = str(scoring.score(scene["right"]["results"]))
-    draw_big_text(buffer, CX - 4 - text_width(left_points, 2), 5, left_points, 2, 1.0, "white")
-    draw_big_text(buffer, CX + 4, 5, right_points, 2, 1.0, "accent")
+    draw_big_text(buffer, CX - 4 - text_width(left_points, 2), 5, left_points, 2, 1.0, "cream")
+    draw_big_text(buffer, CX + 4, 5, right_points, 2, 1.0, "gold")
 
 
 def draw_winner(buffer, scene):
@@ -162,11 +163,11 @@ def draw_winner(buffer, scene):
         winner = right
 
     if winner is None:
-        draw_text_centered(buffer, CX, 26, "TIE", 3, 1.0, "accent")
+        backdrop.draw_fancy_text(buffer, CX, 26, "TIE", 3, "gold")
     else:
-        draw_text_centered(buffer, CX, 18, winner["name"], 2, 1.0, winner["color"])
-        draw_text_centered(buffer, CX, 36, "WINS", 3, 1.0, "accent")
+        backdrop.draw_fancy_text(buffer, CX, 18, winner["name"], 2, "cream")
+        backdrop.draw_fancy_text(buffer, CX, 36, "WINS", 3, "gold")
     for side in [left, right]:
         line = f"{side['name']}   {scoring.score(side['results'])} correct   {scoring.mean_rt(side['results'])} ms average"
         draw_label_centered(buffer, side["x"], 64, line, side["color"])
-    draw_text_centered(buffer, CX, 76, "R AGAIN    M MENU", 1, 1.0, "accent")
+    draw_text_centered(buffer, CX, 76, "R AGAIN    M MENU", 1, 1.0, "gold")

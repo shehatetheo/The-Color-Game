@@ -21,10 +21,11 @@ import time
 import settings
 import sound
 from render import screen
-from render.buffer import make_buffer, clear, buffer_to_rows
-from scenes import menu, game, duel, results, leaderboard
+from render.buffer import make_buffer, clear, dim, buffer_to_rows
+from render.easing import progress
+from scenes import backdrop, intro, menu, game, duel, results, leaderboard
 
-SCENES = {"menu": menu, "game": game, "duel": duel, "results": results, "leaderboard": leaderboard}
+SCENES = {"intro": intro, "menu": menu, "game": game, "duel": duel, "results": results, "leaderboard": leaderboard}
 
 # stuff every scene can see and change
 app = {
@@ -35,6 +36,10 @@ app = {
     "scene_name": "",
     "scene": None,
     "held": [],             # keys that are pressed down right now
+    "sky": backdrop.make_sky(),   # the night valley behind every screen
+    "next": None,           # the scene we are fading out to, if any
+    "leaving_at": 0,
+    "entered_at": 0,
 }
 
 
@@ -43,15 +48,24 @@ def switch(name):
     app["scene"] = SCENES[name].start(app)
 
 
+def go(name, now):
+    # start fading out. the actual switch happens in frame() once the screen is dark
+    if app["next"] is None:
+        app["next"] = name
+        app["leaving_at"] = now
+
+
 def key_down(event):
     when = time.perf_counter()   # grab the time first, before doing anything else
     key = screen.key_name(event)
     if key in app["held"]:
         return                   # holding a key down repeats it, we only want the first press
     app["held"].append(key)
+    if app["next"] is not None:
+        return                   # already on the way to another screen
     next_scene = SCENES[app["scene_name"]].on_key(app["scene"], app, key, when)
     if next_scene is not None:
-        switch(next_scene)
+        go(next_scene, when)
 
 
 def key_up(event):
@@ -72,6 +86,21 @@ def frame():
 
     clear(buffer)
     next_scene = SCENES[app["scene_name"]].draw(scene, app, buffer, started)
+    if next_scene is not None:
+        go(next_scene, started)
+
+    # fade out on the way to the next screen, fade in when we get there
+    if app["next"] is not None:
+        left = 1 - progress(started, app["leaving_at"], settings.FADE_SECONDS)
+        dim(buffer, left)
+        if left <= 0:
+            switch(app["next"])
+            app["next"] = None
+            app["entered_at"] = started
+    else:
+        arrived = progress(started, app["entered_at"], settings.FADE_SECONDS)
+        if arrived < 1:
+            dim(buffer, arrived)
     screen.paint(app["screen"], buffer_to_rows(buffer))
 
     # the reaction timer should start when the word is actually on the screen,
@@ -80,9 +109,6 @@ def frame():
     if scene.get("stamp_after_paint"):
         scene["shown_at"] = time.perf_counter()
         scene["stamp_after_paint"] = False
-
-    if next_scene is not None:
-        switch(next_scene)
 
     # wait out the rest of this frame's 1/30 of a second, then do it again
     spent = (time.perf_counter() - started) * 1000
@@ -105,7 +131,7 @@ def open_game():
     root.lift()
     root.focus_force()
 
-    switch("menu")
+    switch("intro")
     frame()
 
 
