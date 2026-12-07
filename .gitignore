@@ -1,0 +1,18 @@
+# results from play sessions (CSV, charts)
+results/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# personal videos and music, not part of the game
+*.mp4
+*.mov
+/music/
