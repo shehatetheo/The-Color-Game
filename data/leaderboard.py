@@ -34,6 +34,11 @@ def top_scores(trials, mode="classic", n=10):
         })
 
     entries.sort(key=rank)
-    return entries[:n]
-
-# TODO(Oliver): show only each player's best run, so one person can't fill the whole board.
+    # keep only each player's best run (the list is already best first)
+    best = []
+    seen = []
+    for e in entries:
+        if e["player"] not in seen:
+            seen.append(e["player"])
+            best.append(e)
+    return best[:n]
