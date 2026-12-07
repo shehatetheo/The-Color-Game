@@ -17,6 +17,9 @@ def record_answer(trial, key, reaction_ms, keys=KEYS):
     else:
         response = "none"       # an unknown key or a timeout
     correct = response == trial["answer"]
+    # nobody can read a color in under 150 ms, so a faster answer is a held or mashed key
+    if reaction_ms < 150:
+        correct = False
 
     return {
         "trial_num": trial["trial_num"],
@@ -28,8 +31,6 @@ def record_answer(trial, key, reaction_ms, keys=KEYS):
         "correct": correct,
         "reaction_ms": int(round(reaction_ms)),
     }
-
-# TODO(Issaka): throw out answers faster than about 150 ms, since nobody can read a color that quickly and it means a held or mashed key.
 
 
 # a little demo you can run in the terminal:   python -m core.session

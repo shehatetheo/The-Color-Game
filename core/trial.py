@@ -43,7 +43,9 @@ def make_trials(mode, n=TRIALS_PER_RUN):
     # a list of n trials. in head to head both players get the same list
     trials = []
     for i in range(n):
-        trials.append(make_trial(mode, i + 1))
+        trial = make_trial(mode, i + 1)
+        # roll again if this word + ink pair is the same as the one right before it
+        while len(trials) > 0 and trial["word"] == trials[-1]["word"] and trial["ink_color"] == trials[-1]["ink_color"]:
+            trial = make_trial(mode, i + 1)
+        trials.append(trial)
     return trials
-
-# TODO(Issaka): stop the same word + ink pair from coming up twice in a row, which makes the second one too easy.
