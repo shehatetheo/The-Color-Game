@@ -106,9 +106,28 @@ def make_charts(trials, out_dir=os.path.join(RESULTS_DIR, "charts")):
     plt.savefig(path, bbox_inches="tight")
     plt.close()
     paths.append(path)
+    # 3. average reaction time at each trial number, to see if players speed up or get tired
+    totals = {}
+    counts = {}
+    for t in trials:
+        if t["correct"]:
+            num = t["trial_num"]
+            totals[num] = totals.get(num, 0) + t["reaction_ms"]
+            counts[num] = counts.get(num, 0) + 1
+    nums = sorted(totals)
+    averages = []
+    for num in nums:
+        averages.append(totals[num] / counts[num])
+    plt.figure(figsize=(8, 4))
+    plt.plot(nums, averages, marker="o", color="#8C3DFF")
+    plt.xlabel("trial number")
+    plt.ylabel("mean reaction time (ms)")
+    plt.title("Reaction time over a run")
+    path = os.path.join(out_dir, "rt_over_run.png")
+    plt.savefig(path, bbox_inches="tight")
+    plt.close()
+    paths.append(path)
     return paths
-
-# TODO(Oliver): add a chart of reaction time over trial number (1 to 30) to see whether players speed up or get tired during a run.
 
 
 if __name__ == "__main__":
