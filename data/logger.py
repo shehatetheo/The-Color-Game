@@ -29,4 +29,3 @@ def log_trial(result):
             writer.writeheader()      # the first row of a new file is the column names
         writer.writerow(row)
 
-# TODO(Oliver): decide whether to also log abandoned runs (player quits with Escape mid-game) or only complete ones.

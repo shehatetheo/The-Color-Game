@@ -74,4 +74,3 @@ def summarize(results):
         "correct_flags": correct_flags,
     }
 
-# TODO(Issaka): stroop_effect_ms reports 0 minus something when a player gets every congruent or every incongruent trial wrong, so return None in that case and let the results screen show a dash.
