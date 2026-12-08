@@ -4,7 +4,7 @@ A Stroop effect reaction game where everything on screen, menus and gameplay inc
 
 The word says **RED**. The ink is blue. Hit the key for the ink, as fast as you can.
 
-**Demo video:** VIDEO_LINK_HERE
+**Demo video:** https://youtu.be/X9Uj-Z7xcYY?si=jxdb0u0uSB8NvX1B
 
 CIS 1051 final project, Temple University, Fall 2026. Professor Rosen, TA Bao Huynh.
 
@@ -83,3 +83,16 @@ sounds/         click, correct and wrong sound effects
 - Tkinter was slow at first (10 to 20 fps). We sped it up by only redrawing rows that changed and grouping each row by color, and it runs at about 30 fps now.
 - Plain `pygame` doesn't install on the newest Python, so we use `pygame-ce`.
 - Sound once froze the game on a Mac, so sounds now load in the background.
+
+## What we learned
+
+- How a game loop works: update, draw, repeat about 30 times a second.
+- Drawing everything with text characters taught us a lot about grids, nested loops and brightness math.
+- Saving every answer to a CSV and turning it into charts and a leaderboard.
+- Working as a team on one GitHub repo with branches and pull requests.
+
+## What we enjoyed
+
+- Watching friends lose to the Stroop effect even when they knew the trick.
+- Head to head got way more competitive than we expected.
+- Getting the intro animation to look smooth after it started at 10 fps.
